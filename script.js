@@ -14,6 +14,7 @@ let cid = [
 const cashInput = document.getElementById("cash");
 const changeDue = document.getElementById("change-due");
 const purchaseBtn = document.getElementById("purchase-btn");
+const clearBtn = document.getElementById("clear-btn");
 const priceDisplay = document.getElementById("price-display");
 
 // Denomination values in cents, highest to lowest
@@ -95,8 +96,15 @@ const checkout = () => {
   changeDue.textContent = `Status: ${status} ${parts.join(" ")}`;
 };
 
+const clearRegister = () => {
+  cashInput.value = "";
+  changeDue.textContent = "";
+  cashInput.focus();
+};
+
 priceDisplay.textContent = `$${price}`;
 purchaseBtn.addEventListener("click", checkout);
+clearBtn.addEventListener("click", clearRegister);
 cashInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") checkout();
 });
