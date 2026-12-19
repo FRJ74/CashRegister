@@ -1,1 +1,1 @@
-# -CashRegister
+# CashRegister
